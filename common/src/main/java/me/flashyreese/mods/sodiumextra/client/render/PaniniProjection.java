@@ -2,6 +2,7 @@ package me.flashyreese.mods.sodiumextra.client.render;
 
 import com.mojang.blaze3d.buffers.Std140Builder;
 import com.mojang.blaze3d.framegraph.FrameGraphBuilder;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.resource.CrossFrameResourcePool;
 import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
@@ -17,7 +18,6 @@ import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.UniformType;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod;
@@ -32,6 +32,7 @@ import net.minecraft.client.renderer.GlobalSettingsUniform;
 import net.minecraft.client.renderer.LevelTargetBundle;
 import net.minecraft.client.renderer.PostChain;
 import net.minecraft.client.renderer.PostPass;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.state.GameRenderState;
 import net.minecraft.client.renderer.state.WindowRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -59,7 +60,7 @@ public class PaniniProjection {
     private static final AtomicBoolean WARNED_MISSING_DEPTH_PIPELINE = new AtomicBoolean(false);
     private static final RenderPipeline DEPTH_PIPELINE = RenderPipeline.builder()
             .withLocation(Identifier.fromNamespaceAndPath("sodium-extra", "pipeline/panini_depth"))
-            .withVertexShader("core/screenquad")
+            .withVertexShader("core/screentriangle")
             .withFragmentShader(Identifier.fromNamespaceAndPath("sodium-extra", "post/panini_depth"))
             .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
             .withBindGroupLayout(BindGroupLayout.builder()
@@ -118,7 +119,7 @@ public class PaniniProjection {
 
         this.preserveWorldDepth = !minecraft.gameRenderer.getAppliedPostEffects().isEmpty();
         if (this.preserveWorldDepth) {
-            this.frameDepthPipeline = RenderSystem.getCompiledPipelineNullable(DEPTH_PIPELINE);
+            this.frameDepthPipeline = RenderSystem.getCompiledPipelineNullable(DEPTH_PIPELINE, RenderPassLayouts.DEPTH_ONLY.subpass(0));
             if (this.frameDepthPipeline == null) {
                 if (WARNED_MISSING_DEPTH_PIPELINE.compareAndSet(false, true)) {
                     SodiumExtraClientMod.logger().warn("Unable to apply Panini Projection because its depth projection shader is unavailable");
@@ -370,9 +371,9 @@ public class PaniniProjection {
     }
 
     private void projectDepth(RenderTarget source, RenderTarget output) {
-        RenderPassDescriptor descriptor = RenderPassDescriptor.builder(() -> "Sodium Extra Panini depth projection")
-                .withDepthAttachment(Objects.requireNonNull(output.getDepthTextureView())).build();
-        try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(descriptor)) {
+        RenderPassDescriptor.Builder descriptor = RenderPassDescriptor.builder(() -> "Sodium Extra Panini depth projection", RenderPassLayouts.DEPTH_ONLY);
+        descriptor.withAttachment(Objects.requireNonNull(output.getDepthTextureView()));
+        try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(descriptor.build())) {
             pass.setPipeline(this.frameDepthPipeline);
             pass.setUniform(CONFIG_UNIFORM, this.frameConfigUniform);
             pass.setUniform("DepthSampler", source.getDepthTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));

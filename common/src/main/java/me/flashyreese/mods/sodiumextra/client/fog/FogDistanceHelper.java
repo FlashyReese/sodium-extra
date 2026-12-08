@@ -269,6 +269,11 @@ public final class FogDistanceHelper {
                 && isRenderDistanceShapeEncoded(renderDistanceStart, renderDistanceEnd, CYLINDRICAL_RENDER_DISTANCE_OFFSET);
     }
 
+    public static boolean isPlanarRenderDistanceEncoded(float renderDistanceStart, float renderDistanceEnd) {
+        return FogShaderTransformer.isShapeSupported()
+                && isRenderDistanceShapeEncoded(renderDistanceStart, renderDistanceEnd, PLANAR_RENDER_DISTANCE_OFFSET);
+    }
+
     private static float getRenderDistanceShapeOffset(float renderDistanceStart, float renderDistanceEnd) {
         if (isRenderDistanceShapeEncoded(renderDistanceStart, renderDistanceEnd, CYLINDRICAL_RENDER_DISTANCE_OFFSET)) {
             return CYLINDRICAL_RENDER_DISTANCE_OFFSET;

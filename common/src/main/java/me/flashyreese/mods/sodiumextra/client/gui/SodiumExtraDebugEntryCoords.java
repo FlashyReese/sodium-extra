@@ -20,7 +20,7 @@ public class SodiumExtraDebugEntryCoords implements DebugScreenEntry {
         if (entity != null) {
             Vec3 pos = minecraft.getCameraEntity().position();
             Component text = Component.translatable("sodium-extra.overlay.coordinates", String.format("%.2f", pos.x), String.format("%.2f", pos.y), String.format("%.2f", pos.z));
-            displayer.addLine(text.getString());
+            displayer.addToGroup(SodiumExtraDebugEntryCategory.SODIUM_EXTRA_DEBUG_GROUP, text.getString());
         }
     }
 

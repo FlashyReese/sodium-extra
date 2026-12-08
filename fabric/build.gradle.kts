@@ -82,6 +82,7 @@ dependencies {
     // Fabric API modules
     addEmbeddedFabricModule("fabric-api-base")
     addEmbeddedFabricModule("fabric-block-getter-api-v2")
+    addEmbeddedFabricModule("fabric-registry-sync-v0")
     addEmbeddedFabricModule("fabric-rendering-v1")
     implementation("net.caffeinemc:sodium-fabric:$SODIUM_VERSION")
     implementation("me.flashyreese.mods:greenlight-api:$GREENLIGHT_VERSION")

@@ -1,21 +1,21 @@
 plugins {
     id("java")
-    id("dev.architectury.loom-no-remap") version "1.17.493" apply false
+    id("dev.architectury.loom-no-remap") version "1.17.495" apply false
     id("architectury-plugin") version "3.5.170"
     id("com.gradleup.shadow") version "9.6.1" apply false
 }
 
-val MINECRAFT_VERSION = "26.3"
-val NEOFORGE_VERSION = "26.3.0.115"
+val MINECRAFT_VERSION = "26.4-rc-2"
+val NEOFORGE_VERSION = "26.4.0-alpha.0+rc-2.20261208.000250"
 val FABRIC_LOADER_VERSION = "0.20.1"
-val FABRIC_API_VERSION = "0.166.2+26.3"
+val FABRIC_API_VERSION = "0.169.2+26.4"
 val GREENLIGHT_VERSION = "0.1.0+mc26.3"
 
 // https://semver.org/
 val MAVEN_GROUP = providers.gradleProperty("maven_group").get()
 val ARCHIVE_NAME = providers.gradleProperty("archives_name").get()
-val MOD_VERSION = "0.9.7"
-val SODIUM_VERSION = "0.9.4+mc26.3"
+val MOD_VERSION = "0.9.8-beta.1"
+val SODIUM_VERSION = "0.9.4-beta.2+mc26.4r2"
 
 extra["MINECRAFT_VERSION"] = MINECRAFT_VERSION
 extra["NEOFORGE_VERSION"] = NEOFORGE_VERSION

@@ -19,8 +19,17 @@ public final class FogShaderTransformer {
             "gl_Position = u_ProjectionMatrix * u_ModelViewMatrix * vec4(position, 1.0);";
 
     private static final String FRAGMENT_DECL_ANCHOR = "layout(location = 1) in vec2 v_TexCoord;";
-    private static final String FRAGMENT_FOG_CALL_ANCHOR = "return _linearFog(";
-    private static final String FRAGMENT_FOG_CALL = "return sodium_extra_linear_fog(";
+    private static final String FRAGMENT_FOG_ANCHOR = """
+                float environmentalValue = linear_fog_value(v_FragDistance.y, u_EnvironmentFog.x, u_EnvironmentFog.y);
+                float renderDistanceValue = linear_fog_value(v_FragDistance.x, u_RenderFog.x, u_RenderFog.y);
+            """;
+    private static final String FRAGMENT_FOG = """
+                vec2 fogDistance = v_FragDistance;
+                vec2 renderFog = u_RenderFog;
+                sodium_extra_decode_render_fog(fogDistance, renderFog);
+                float environmentalValue = linear_fog_value(fogDistance.y, u_EnvironmentFog.x, u_EnvironmentFog.y);
+                float renderDistanceValue = linear_fog_value(fogDistance.x, renderFog.x, renderFog.y);
+            """;
 
     // Keep these offsets in sync with FogDistanceHelper; they are encoded into FogData.renderDistanceStart/End.
     private static final String SHAPE_HELPER = """
@@ -36,7 +45,7 @@ public final class FogShaderTransformer {
                     && renderFog.y >= offset && renderFog.y < bandEnd;
             }
 
-            vec4 sodium_extra_linear_fog(vec4 fragColor, vec2 fragDistance, vec4 fogColor, vec2 environmentFog, vec2 renderFog, float fadeFactor) {
+            void sodium_extra_decode_render_fog(inout vec2 fragDistance, inout vec2 renderFog) {
                 if (sodium_extra_is_shape_encoded(renderFog, SODIUM_EXTRA_CYLINDRICAL_FOG_OFFSET)) {
                     fragDistance = vec2(max(v_SodiumExtraCylindricalDistance.x, v_SodiumExtraCylindricalDistance.y / SODIUM_EXTRA_CYLINDRICAL_VERTICAL_SCALE));
                     renderFog -= SODIUM_EXTRA_CYLINDRICAL_FOG_OFFSET;
@@ -47,8 +56,6 @@ public final class FogShaderTransformer {
                     fragDistance = vec2(fragDistance.y);
                     renderFog -= SODIUM_EXTRA_RADIAL_FOG_OFFSET;
                 }
-
-                return _linearFog(fragColor, fragDistance, fogColor, environmentFog, renderFog, fadeFactor);
             }
 
             """.formatted(Float.toString(FogDistanceHelper.CYLINDRICAL_VERTICAL_SCALE));
@@ -85,10 +92,9 @@ public final class FogShaderTransformer {
                         .replace(VERTEX_COMPUTE_ANCHOR, VERTEX_PLANAR_COMPUTE + VERTEX_CYLINDRICAL_COMPUTE + VERTEX_COMPUTE_ANCHOR);
             }
 
-            if (source.contains(FRAGMENT_DECL_ANCHOR) && source.contains(FRAGMENT_FOG_CALL_ANCHOR)) {
-                // Replace before injecting the helper; the helper contains the same fallback expression.
+            if (source.contains(FRAGMENT_DECL_ANCHOR) && source.contains(FRAGMENT_FOG_ANCHOR)) {
                 return source
-                        .replace(FRAGMENT_FOG_CALL_ANCHOR, FRAGMENT_FOG_CALL)
+                        .replace(FRAGMENT_FOG_ANCHOR, FRAGMENT_FOG)
                         .replace(FRAGMENT_DECL_ANCHOR, FRAGMENT_DECL_ANCHOR + FRAGMENT_PLANAR_DECL + FRAGMENT_CYLINDRICAL_DECL + "\n" + SHAPE_HELPER);
             }
         }

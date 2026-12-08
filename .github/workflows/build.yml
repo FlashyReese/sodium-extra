@@ -28,5 +28,5 @@ jobs:
           name: Artifacts
           path: |
             fabric/build/libs/
-            neoforge/build/libs/
+#            neoforge/build/libs/
           if-no-files-found: error

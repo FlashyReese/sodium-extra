@@ -36,7 +36,7 @@ public abstract class MixinDebugOptionsScreen extends DebugOptionsScreen.Abstrac
     private String name;
 
     @Inject(method = "extractContent", at = @At(value = "HEAD"), cancellable = true)
-    public void redirectExtractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a, CallbackInfo ci) {
+    public void redirectExtractContent(GuiGraphicsExtractor graphics, boolean hovered, CallbackInfo ci) {
         if (!this.name.startsWith("sodium-extra:")) {
             return;
         }
@@ -46,6 +46,8 @@ public abstract class MixinDebugOptionsScreen extends DebugOptionsScreen.Abstrac
         Identifier id = Identifier.parse(this.name);
         int x = this.getContentX();
         int y = this.getContentY();
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         graphics.text(Minecraft.getInstance().font, Component.translatable(id.getPath()), x, y + 5, this.isAllowed ? -1 : -8355712);
         int buttonsStartX = x + this.getContentWidth() - this.never.getWidth() - this.overlay.getWidth() - this.always.getWidth();
         if (hovered && mouseX < buttonsStartX) {
@@ -62,8 +64,8 @@ public abstract class MixinDebugOptionsScreen extends DebugOptionsScreen.Abstrac
         this.always.setY(y);
         this.overlay.setY(y);
         this.never.setY(y);
-        this.always.extractRenderState(graphics, mouseX, mouseY, a);
-        this.overlay.extractRenderState(graphics, mouseX, mouseY, a);
-        this.never.extractRenderState(graphics, mouseX, mouseY, a);
+        this.always.extractRenderState(graphics);
+        this.overlay.extractRenderState(graphics);
+        this.never.extractRenderState(graphics);
     }
 }
