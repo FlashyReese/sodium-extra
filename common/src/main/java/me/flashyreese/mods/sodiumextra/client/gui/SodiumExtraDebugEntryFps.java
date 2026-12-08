@@ -27,7 +27,7 @@ public class SodiumExtraDebugEntryFps implements DebugScreenEntry {
         if (this.extended)
             text = Component.literal(String.format("%s %s", text.getString(), Component.translatable("sodium-extra.overlay.fps_extended", this.stats.getAverageFps(), this.stats.getOnePercentLowFps(),
                     this.stats.getPointOnePercentLowFps()).getString()));
-        displayer.addLine(text.getString());
+        displayer.addToGroup(SodiumExtraDebugEntryCategory.SODIUM_EXTRA_DEBUG_GROUP, text.getString());
     }
 
     @Override

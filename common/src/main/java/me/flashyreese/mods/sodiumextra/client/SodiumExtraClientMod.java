@@ -10,15 +10,19 @@ import net.caffeinemc.caffeineconfig.CaffeineConfig;
 import net.caffeinemc.mods.sodium.client.services.PlatformRuntimeInformation;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.function.BiConsumer;
 
 public class SodiumExtraClientMod {
+    public static final ResourceKey<DebugScreenEntry> LIGHT_UPDATES_WARNING = debugEntryKey("light_updates_warning");
+
     private static SodiumExtraGameOptions CONFIG;
     private static CaffeineConfig MIXIN_CONFIG;
     private static Logger LOGGER;
@@ -96,15 +100,14 @@ public class SodiumExtraClientMod {
         hud.onHudRender(guiGraphics, deltaTracker);
     }
 
-    public static void registerAll(BiConsumer<Identifier, DebugScreenEntry> register) {
-        Identifier fps = Identifier.fromNamespaceAndPath("sodium-extra", "sodium-extra.option.show_fps");
-        Identifier coordinates = Identifier.fromNamespaceAndPath("sodium-extra", "sodium-extra.option.show_coordinates");
-        Identifier fpsExtended = Identifier.fromNamespaceAndPath("sodium-extra", "sodium-extra.option.show_fps_extended");
-        Identifier lightUpdatesWarning = Identifier.fromNamespaceAndPath("sodium-extra", "sodium-extra.option.light_updates_warning");
+    public static void registerAll(BiConsumer<ResourceKey<DebugScreenEntry>, DebugScreenEntry> register) {
+        register.accept(debugEntryKey("show_fps"), new SodiumExtraDebugEntryFps(false));
+        register.accept(debugEntryKey("show_coordinates"), new SodiumExtraDebugEntryCoords());
+        register.accept(debugEntryKey("show_fps_extended"), new SodiumExtraDebugEntryFps(true));
+        register.accept(LIGHT_UPDATES_WARNING, new SodiumExtraDebugEntryLightUpdates());
+    }
 
-        register.accept(fps, new SodiumExtraDebugEntryFps(false));
-        register.accept(coordinates, new SodiumExtraDebugEntryCoords());
-        register.accept(fpsExtended, new SodiumExtraDebugEntryFps(true));
-        register.accept(lightUpdatesWarning, new SodiumExtraDebugEntryLightUpdates());
+    private static ResourceKey<DebugScreenEntry> debugEntryKey(String option) {
+        return ResourceKey.create(ClientRegistries.DEBUG_SCREEN_ENTRY, Identifier.fromNamespaceAndPath("sodium-extra", "sodium-extra.option." + option));
     }
 }

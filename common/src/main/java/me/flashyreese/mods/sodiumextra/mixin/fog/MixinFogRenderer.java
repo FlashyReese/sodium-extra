@@ -18,7 +18,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArgs;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
@@ -28,7 +27,7 @@ public class MixinFogRenderer {
     private boolean sodiumExtra$usingAtmosphericFog;
 
     @Inject(method = "setupFog", at = @At("HEAD"))
-    private void resetFogEnvironment(Camera camera, int renderDistanceInChunks, DeltaTracker deltaTracker, float darkenWorldAmount, ClientLevel level, CallbackInfoReturnable<FogData> cir) {
+    private void resetFogEnvironment(CallbackInfoReturnable<FogData> cir) {
         this.sodiumExtra$usingAtmosphericFog = false;
     }
 
@@ -38,18 +37,15 @@ public class MixinFogRenderer {
         original.call(fogEnvironment, fogData, camera, level, viewDistance, deltaTracker);
     }
 
-    @Inject(method = "setupFog", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/fog/FogData;renderDistanceEnd:F", ordinal = 0, shift = At.Shift.AFTER, opcode = Opcodes.PUTFIELD))
-    private void postFogSetup(Camera camera, int renderDistanceInChunks, DeltaTracker deltaTracker, float darkenWorldAmount, ClientLevel level, CallbackInfoReturnable<FogData> cir, @Local(name = "fog") FogData fogData) {
-        if (!this.sodiumExtra$usingAtmosphericFog) {
+    // Update the completed fog data before Sodium snapshots it at RETURN.
+    @Inject(method = "setupFog", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/fog/FogData;shouldCreateBossFog:Z", opcode = Opcodes.PUTFIELD, shift = At.Shift.AFTER))
+    private void postFogSetup(CallbackInfoReturnable<FogData> cir, @Local(argsOnly = true) ClientLevel level, @Local FogData fogData) {
+        if (!this.sodiumExtra$usingAtmosphericFog || fogData.shouldCreateBossFog) {
             return;
         }
 
         SodiumExtraGameOptions.AtmosphericFogSettings settings = FogDistanceHelper.getAtmosphericSettings(level);
         int fogDistance = settings.distanceChunks;
-        if (FogDistanceHelper.isBossFogActive()) {
-            return;
-        }
-
         if (fogDistance == FogDistanceHelper.FOG_DISTANCE_VANILLA) {
             fogData.renderDistanceStart = FogDistanceHelper.applyStartMultiplier(fogData.renderDistanceStart, settings);
             FogDistanceHelper.applyRenderDistanceShape(fogData, settings);
