@@ -2,8 +2,10 @@ package me.flashyreese.mods.sodiumextra;
 
 import me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod;
 import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.client.gui.components.debug.DebugScreenEntryStatus;
 import net.minecraft.client.gui.components.debug.DebugScreenProfile;
+import net.minecraft.resources.ResourceKey;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -23,7 +25,8 @@ public class SodiumExtraNeoForgeClientMod {
     }
 
     private void appendDebugProfiles(AppendDebugScreenProfilesEvent event) {
-        event.includeInProfile(SodiumExtraClientMod.LIGHT_UPDATES_WARNING, DebugScreenProfile.DEFAULT, DebugScreenEntryStatus.IN_OVERLAY);
-        event.includeInProfile(SodiumExtraClientMod.LIGHT_UPDATES_WARNING, DebugScreenProfile.PERFORMANCE, DebugScreenEntryStatus.IN_OVERLAY);
+        ResourceKey<DebugScreenEntry> lightUpdatesWarning = SodiumExtraClientMod.lightUpdatesWarningKey();
+        event.includeInProfile(lightUpdatesWarning, DebugScreenProfile.DEFAULT, DebugScreenEntryStatus.IN_OVERLAY);
+        event.includeInProfile(lightUpdatesWarning, DebugScreenProfile.PERFORMANCE, DebugScreenEntryStatus.IN_OVERLAY);
     }
 }
