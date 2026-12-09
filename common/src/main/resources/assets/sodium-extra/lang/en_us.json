@@ -372,7 +372,7 @@
   "sodium-extra.option.recipe_toast": "Recipe Toasts",
   "sodium-extra.option.recipe_toast.tooltip": "Shows recipe popups (toasts).",
   "sodium-extra.option.reduce_resolution_on_mac": "Reduce Resolution on macOS",
-  "sodium-extra.option.reduce_resolution_on_mac.tooltip": "Uses half resolution on Retina displays to improve performance on macOS.\nChanging this option requires a restart.",
+  "sodium-extra.option.reduce_resolution_on_mac.tooltip": "Renders the game at half of the window's native resolution (the logical size on Retina displays) to improve performance on macOS.\nChanging this option requires a restart.",
   "sodium-extra.option.render": "Render",
   "sodium-extra.option.resolution.tooltip": "Sets the game’s fullscreen resolution.",
   "sodium-extra.option.show_coordinates": "Show Coordinates",
