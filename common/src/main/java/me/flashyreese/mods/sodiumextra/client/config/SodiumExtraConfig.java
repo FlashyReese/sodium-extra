@@ -234,7 +234,7 @@ public class SodiumExtraConfig implements ConfigEntryPoint {
                 .setName(Component.translatable("sodium-extra.option.animations"))
                 .addOptionGroup(builder.createOptionGroup()
                         .addOption(builder.createBooleanOption(id("animations_all"))
-                                .setName(parseVanillaString("gui.socialInteractions.tab_all"))
+                                .setName(Component.translatable("gui.all"))
                                 .setTooltip(Component.translatable("sodium-extra.option.animations_all.tooltip"))
                                 .setStorageHandler(SodiumExtraClientMod.options())
                                 .setBinding(value -> SodiumExtraClientMod.options().animationSettings.animation = value, () -> SodiumExtraClientMod.options().animationSettings.animation)
@@ -300,7 +300,7 @@ public class SodiumExtraConfig implements ConfigEntryPoint {
 
                 .addOptionGroup(builder.createOptionGroup()
                         .addOption(builder.createBooleanOption(id("particles_all"))
-                                .setName(parseVanillaString("gui.socialInteractions.tab_all"))
+                                .setName(Component.translatable("gui.all"))
                                 .setTooltip(Component.translatable("sodium-extra.option.particles_all.tooltip"))
                                 .setStorageHandler(SodiumExtraClientMod.options())
                                 .setBinding(value -> SodiumExtraClientMod.options().particleSettings.particles = value, () -> SodiumExtraClientMod.options().particleSettings.particles)
