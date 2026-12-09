@@ -8,7 +8,6 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
@@ -35,13 +34,9 @@ public class SodiumExtraHud {
         }
 
         if (SodiumExtraClientMod.options().extraSettings.showCoords && this.client.player != null) {
-            Vec3 pos = this.client.player.position();
-
-            Component text = Component.translatable("sodium-extra.overlay.coordinates", String.format("%.2f", pos.x), String.format("%.2f", pos.y), String.format("%.2f", pos.z));
-            if (this.client.showOnlyReducedInfo()) {
-                text = Component.translatable("sodium-extra.overlay.coordinates_unavailable");
-            }
-
+            Component text = this.client.showOnlyReducedInfo()
+                    ? Component.translatable("sodium-extra.overlay.coordinates_unavailable")
+                    : SodiumExtraDebugEntryCoords.formatCoordinates(this.client.player);
             this.textList.add(text);
         }
     }

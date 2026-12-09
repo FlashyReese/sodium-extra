@@ -170,6 +170,22 @@ public class SodiumExtraGameOptions implements StorageEventHandler {
         }
     }
 
+    public enum CoordinateFormat implements TextProvider {
+        PLAYER("sodium-extra.option.coordinate_format.player"),
+        BLOCK("sodium-extra.option.coordinate_format.block");
+
+        private final Component text;
+
+        CoordinateFormat(String text) {
+            this.text = Component.translatable(text);
+        }
+
+        @Override
+        public Component getLocalizedName() {
+            return this.text;
+        }
+    }
+
     public enum VerticalSyncOption implements TextProvider {
         OFF("options.off"),
         ON("options.on"),
@@ -533,6 +549,7 @@ public class SodiumExtraGameOptions implements StorageEventHandler {
         public boolean showFps;
         public boolean showFPSExtended;
         public boolean showCoords;
+        public CoordinateFormat coordinateFormat;
         public boolean reduceResolutionOnMac;
         public boolean useAdaptiveSync;
         public boolean cloudHeightOverride;
@@ -556,6 +573,7 @@ public class SodiumExtraGameOptions implements StorageEventHandler {
             this.showFps = false;
             this.showFPSExtended = true;
             this.showCoords = false;
+            this.coordinateFormat = CoordinateFormat.PLAYER;
             this.reduceResolutionOnMac = false;
             this.useAdaptiveSync = false;
             this.cloudHeightOverride = false;
@@ -581,6 +599,10 @@ public class SodiumExtraGameOptions implements StorageEventHandler {
 
             if (this.textContrast == null) {
                 this.textContrast = TextContrast.NONE;
+            }
+
+            if (this.coordinateFormat == null) {
+                this.coordinateFormat = CoordinateFormat.PLAYER;
             }
 
             this.paniniProjectionStrength = Math.clamp(this.paniniProjectionStrength, 0, 100);
