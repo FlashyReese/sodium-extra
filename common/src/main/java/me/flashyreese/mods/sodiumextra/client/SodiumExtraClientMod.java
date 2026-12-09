@@ -21,8 +21,6 @@ import org.slf4j.LoggerFactory;
 import java.util.function.BiConsumer;
 
 public class SodiumExtraClientMod {
-    public static final ResourceKey<DebugScreenEntry> LIGHT_UPDATES_WARNING = debugEntryKey("light_updates_warning");
-
     private static SodiumExtraGameOptions CONFIG;
     private static CaffeineConfig MIXIN_CONFIG;
     private static Logger LOGGER;
@@ -104,7 +102,12 @@ public class SodiumExtraClientMod {
         register.accept(debugEntryKey("show_fps"), new SodiumExtraDebugEntryFps(false));
         register.accept(debugEntryKey("show_coordinates"), new SodiumExtraDebugEntryCoords());
         register.accept(debugEntryKey("show_fps_extended"), new SodiumExtraDebugEntryFps(true));
-        register.accept(LIGHT_UPDATES_WARNING, new SodiumExtraDebugEntryLightUpdates());
+        register.accept(lightUpdatesWarningKey(), new SodiumExtraDebugEntryLightUpdates());
+    }
+
+    public static ResourceKey<DebugScreenEntry> lightUpdatesWarningKey() {
+        // Mixin configuration loads this class before Minecraft classes can be initialized safely.
+        return debugEntryKey("light_updates_warning");
     }
 
     private static ResourceKey<DebugScreenEntry> debugEntryKey(String option) {

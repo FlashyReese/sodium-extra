@@ -23,8 +23,9 @@ public class SodiumExtraFabricClientModInitializer implements ClientModInitializ
         Map<ResourceKey<DebugScreenEntry>, DebugScreenEntryStatus> performanceProfile =
                 new HashMap<>(DebugScreenEntries.PROFILES.get(DebugScreenProfile.PERFORMANCE));
 
-        defaultProfile.put(SodiumExtraClientMod.LIGHT_UPDATES_WARNING, DebugScreenEntryStatus.IN_OVERLAY);
-        performanceProfile.put(SodiumExtraClientMod.LIGHT_UPDATES_WARNING, DebugScreenEntryStatus.IN_OVERLAY);
+        ResourceKey<DebugScreenEntry> lightUpdatesWarning = SodiumExtraClientMod.lightUpdatesWarningKey();
+        defaultProfile.put(lightUpdatesWarning, DebugScreenEntryStatus.IN_OVERLAY);
+        performanceProfile.put(lightUpdatesWarning, DebugScreenEntryStatus.IN_OVERLAY);
 
         Map<DebugScreenProfile, Map<ResourceKey<DebugScreenEntry>, DebugScreenEntryStatus>> modifiedProfiles =
                 new HashMap<>(DebugScreenEntries.PROFILES);
