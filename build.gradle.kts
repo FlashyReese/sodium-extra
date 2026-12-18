@@ -5,10 +5,10 @@ plugins {
     id("com.gradleup.shadow") version "9.6.1" apply false
 }
 
-val MINECRAFT_VERSION = "26.4"
-val NEOFORGE_VERSION = "26.4.0.0-beta"
+val MINECRAFT_VERSION = "26.4.1"
+val NEOFORGE_VERSION = "26.4.1.0-beta"
 val FABRIC_LOADER_VERSION = "0.20.1"
-val FABRIC_API_VERSION = "0.169.2+26.4"
+val FABRIC_API_VERSION = "0.169.5+26.4.1"
 val GREENLIGHT_VERSION = "0.1.0+mc26.3"
 
 // https://semver.org/
