@@ -60,12 +60,13 @@ public final class FogShaderTransformer {
 
             """.formatted(Float.toString(FogDistanceHelper.CYLINDRICAL_VERTICAL_SCALE));
 
-    private static final String VERTEX_PLANAR_DECL = "\nlayout(location = 4) out float v_PlanarDistance;";
+    // High locations, because resource packs that add their own terrain varyings use the first free ones.
+    private static final String VERTEX_PLANAR_DECL = "\nlayout(location = 13) out float v_PlanarDistance;";
     private static final String VERTEX_PLANAR_COMPUTE = "v_PlanarDistance = abs((u_ModelViewMatrix * vec4(position, 1.0)).z);\n\n    ";
-    private static final String VERTEX_CYLINDRICAL_DECL = "\nlayout(location = 5) out vec2 v_SodiumExtraCylindricalDistance;";
+    private static final String VERTEX_CYLINDRICAL_DECL = "\nlayout(location = 14) out vec2 v_SodiumExtraCylindricalDistance;";
     private static final String VERTEX_CYLINDRICAL_COMPUTE = "v_SodiumExtraCylindricalDistance = vec2(length(position.xz), abs(position.y));\n    ";
-    private static final String FRAGMENT_PLANAR_DECL = "\nlayout(location = 4) in float v_PlanarDistance;";
-    private static final String FRAGMENT_CYLINDRICAL_DECL = "\nlayout(location = 5) in vec2 v_SodiumExtraCylindricalDistance;";
+    private static final String FRAGMENT_PLANAR_DECL = "\nlayout(location = 13) in float v_PlanarDistance;";
+    private static final String FRAGMENT_CYLINDRICAL_DECL = "\nlayout(location = 14) in vec2 v_SodiumExtraCylindricalDistance;";
 
     private static final AtomicBoolean WARNED = new AtomicBoolean(false);
 
