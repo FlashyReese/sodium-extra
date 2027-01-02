@@ -274,7 +274,7 @@
   "sodium-extra.option.fog_start.tooltip": "Controls how close to the player terrain fog begins.",
   "sodium-extra.option.fog_type.atmospheric": "Атмосферный туман",
   "sodium-extra.option.fog_type.atmospheric.tooltip": "Контроль тумана, вызванного атмосферой и погодой.",
-  "sodium-extra.option.fog_type.cloud_end": "%s - Cloud End",
+  "sodium-extra.option.fog_type.cloud_end": "%s - облака Энда",
   "sodium-extra.option.fog_type.cloud_end.tooltip": "Контролирует, как далеко туман сливается в облака (конечный множитель).",
   "sodium-extra.option.fog_type.default.tooltip": "Видимость тумана и расстояние до %s.",
   "sodium-extra.option.fog_type.dimension_or_boss": "Размер или Boss Fog",
